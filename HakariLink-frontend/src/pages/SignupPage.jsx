@@ -29,7 +29,9 @@ export default function SignupPage() {
       // Wait for useEffect redirect
     } catch (err) {
       console.error(err);
-      setErrorMsg(err.response?.data || "Failed to sign up.");
+      const data = err.response?.data;
+      const message = typeof data === "string" ? data : data?.message || data?.error || "Failed to sign up.";
+      setErrorMsg(message);
     } finally {
       setLoading(false);
     }

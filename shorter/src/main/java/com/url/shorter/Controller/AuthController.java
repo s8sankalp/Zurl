@@ -36,6 +36,9 @@ public class AuthController {
         if (userRepository.findByUsername(registerRequest.getUsername()).isPresent()) {
             return ResponseEntity.badRequest().body("Error: Username is already taken!");
         }
+        if (userRepository.findByEmail(registerRequest.getEmail()).isPresent()) {
+            return ResponseEntity.badRequest().body("Error: Email is already registered!");
+        }
         User user=new User();
 user.setUsername(registerRequest.getUsername());
 user.setPassword(registerRequest.getPassword());
